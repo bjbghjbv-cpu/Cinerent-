@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
 require_member();
-$title = 'Cart';
+$title = 'Cart'; 
 
 $uid = (int) current_user()['id'];
 $stmt = $conn->prepare('SELECT f.id, f.title, f.director, f.image, f.stock, g.name AS genre FROM CartItems c JOIN Films f ON f.id = c.filmId JOIN Genres g ON g.id = f.genreId WHERE c.userId = ? ORDER BY c.addedDate, f.title');
